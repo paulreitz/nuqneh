@@ -1,0 +1,79 @@
+.nuqneh-backdrop {
+	--nuqneh-bg: #1a1a20;
+	--nuqneh-border: rgba(255, 255, 255, 0.08);
+	--nuqneh-text: #f1f1f3;
+	--nuqneh-text-muted: #9a9aa5;
+	--nuqneh-accent: #8b5cf6;
+	--nuqneh-accent-soft: rgba(139, 92, 246, 0.16);
+
+	position: fixed;
+	inset: 0;
+	background: rgba(10, 10, 14, 0.6);
+	backdrop-filter: blur(6px);
+	-webkit-backdrop-filter: blur(6px);
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	padding-top: 12vh;
+	z-index: 9999;
+}
+
+.nuqneh-panel {
+	width: min(600px, 90vw);
+	max-height: 60vh;
+	background: var(--nuqneh-bg);
+	color: var(--nuqneh-text);
+	border: 1px solid var(--nuqneh-border);
+	border-radius: 10px;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.nuqneh-input {
+	width: 100%;
+	box-sizing: border-box;
+	padding: 16px 18px;
+	font-size: 16px;
+	border: none;
+	border-bottom: 1px solid var(--nuqneh-border);
+	background: transparent;
+	color: inherit;
+	outline: none;
+}
+
+.nuqneh-input::placeholder {
+	color: var(--nuqneh-text-muted);
+}
+
+.nuqneh-list {
+	list-style: none;
+	margin: 0;
+	padding: 6px;
+	overflow-y: auto;
+}
+
+.nuqneh-item {
+	padding: 10px 12px;
+	border-radius: 6px;
+	cursor: pointer;
+	font-size: 14px;
+	color: var(--nuqneh-text);
+}
+
+.nuqneh-item:hover {
+	background: var(--nuqneh-accent-soft);
+}
+
+.nuqneh-item[data-selected='true'] {
+	background: var(--nuqneh-accent-soft);
+	box-shadow: inset 3px 0 0 var(--nuqneh-accent);
+}
+
+.nuqneh-empty {
+	padding: 20px;
+	text-align: center;
+	color: var(--nuqneh-text-muted);
+	font-size: 14px;
+}

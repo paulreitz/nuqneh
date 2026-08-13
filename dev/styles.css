@@ -1,0 +1,25 @@
+:root {
+  --app-bg: #0f0f13;
+  --app-bg-elevated: #1a1a20;
+  --app-border: rgba(255, 255, 255, 0.08);
+  --app-text: #f1f1f3;
+  --app-text-muted: #9a9aa5;
+  --app-accent: #8b5cf6;
+  --app-accent-hover: #a78bfa;
+  --app-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  --app-font-mono: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--app-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: var(--app-font-mono);
+}
