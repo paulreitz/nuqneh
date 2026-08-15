@@ -34,6 +34,7 @@ export const match = (
 	for (const command of commands) {
 		let score = 0;
 		if (query.length) {
+			if (!containsQuery(query, command.label)) continue;
 			const matchScore: number | null = scoreMatch(query, command.label);
 			if (matchScore === null) continue;
 			score = matchScore;
@@ -51,6 +52,18 @@ export const match = (
 			.toArray()
 			.sort((a: CommandWrapper, b: CommandWrapper) => b.score - a.score)
 			.map((wrapper: CommandWrapper) => wrapper.command);
+}
+
+const containsQuery = (query: string, candidate: string): boolean => {
+	if (!query.length) return true;
+	let q: number = 0;
+	for (let i = 0; i < candidate.length; i++) {
+		if (candidate.charAt(i).toLowerCase() === query.charAt(q).toLowerCase()) {
+			q++;
+		}
+		if (q >= query.length) return true;
+	}
+	return false;
 }
 
 const compare = (a: CommandWrapper, b: CommandWrapper): number => {
